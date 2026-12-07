@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>SAN FR Summary Ready (pop-up)</masterLabel>
+    <description>Full Read Alliance Summary: in the utility bar (load in background). Opens a pop-up when every document of a Contract File the user asked for is read.</description>
+    <targets>
+        <target>lightning__UtilityBar</target>
+    </targets>
+</LightningComponentBundle>

@@ -1,0 +1,14 @@
+<template>
+    <div class="slds-p-around_small">
+        <p class="slds-text-body_regular">{statusText}</p>
+        <template lwc:if={hasReady}>
+            <template for:each={ready} for:item="r">
+                <div key={r.requestId} class="slds-box slds-box_x-small slds-m-top_x-small">
+                    <p><strong>{r.contractFileCode}</strong> · {r.allianceName}</p>
+                    <p class="slds-text-body_small">Ready: ask the agent again “{r.askAgain}”.</p>
+                </div>
+            </template>
+            <lightning-button class="slds-m-top_small" label="Show" onclick={handleShow}></lightning-button>
+        </template>
+    </div>
+</template>

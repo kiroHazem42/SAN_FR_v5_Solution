@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>ChunkDmo__c</field>
+        <value xsi:type="xsd:string">SAN_Contract_Docs_v2_chunk__dlm</value>
+    </values>
+    <values>
+        <field>DataSpace__c</field>
+        <value xsi:type="xsd:string">default</value>
+    </values>
+    <values>
+        <field>ContractualCategory__c</field>
+        <value xsi:type="xsd:string">Contractual Documents</value>
+    </values>
+    <values>
+        <field>OriginalTypes__c</field>
+        <value xsi:type="xsd:string">Original Contract</value>
+    </values>
+    <values>
+        <field>Model__c</field>
+        <value xsi:type="xsd:string">sfdc_ai__DefaultGPT41</value>
+    </values>
+    <values>
+        <field>PartChars__c</field>
+        <value xsi:type="xsd:double">100000</value>
+    </values>
+    <values>
+        <field>ParallelJobs__c</field>
+        <value xsi:type="xsd:double">6</value>
+    </values>
+    <values>
+        <field>MaxDigestChars__c</field>
+        <value xsi:type="xsd:double">3000000</value>
+    </values>
+    <values>
+        <field>MaxAttempts__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+</CustomMetadata>

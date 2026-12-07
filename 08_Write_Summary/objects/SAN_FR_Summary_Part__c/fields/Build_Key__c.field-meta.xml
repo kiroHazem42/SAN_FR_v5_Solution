@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Build_Key__c</fullName>
+    <description>Hash of the user, the Contract File and every part read: a new set of documents or a new version gives a new build</description>
+    <label>Build Key</label>
+    <length>64</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

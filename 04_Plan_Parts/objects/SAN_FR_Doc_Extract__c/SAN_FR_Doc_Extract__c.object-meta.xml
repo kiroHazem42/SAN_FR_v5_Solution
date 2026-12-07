@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Full Read Alliance Summary: what the model extracted from ONE part of ONE document (file version). Written and read by SAN_FR_* Apex only; reused until the file gets a new version.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>SAN FR Document Extract</label>
+    <nameField>
+        <displayFormat>FRX-{000000}</displayFormat>
+        <label>Extract Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>SAN FR Document Extracts</pluralLabel>
+    <sharingModel>Private</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

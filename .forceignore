@@ -1,0 +1,6 @@
+# Files that are not Salesforce metadata
+**/README.md
+**/*.ps1
+**/*.html
+**/jsconfig.json
+**/.eslintrc.json

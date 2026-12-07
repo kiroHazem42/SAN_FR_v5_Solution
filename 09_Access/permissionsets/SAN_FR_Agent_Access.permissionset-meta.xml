@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentAccesses>
+        <agentName>SAN_AllianceSummaryFR</agentName>
+        <enabled>true</enabled>
+    </agentAccesses>
+    <description>Sandbox only, for testing. Shows the agent Alliance Summary (Full Read) in the Agentforce panel. Users also need SAN_FR_Access. Deploy with API 63.0 or higher (agentAccesses).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SAN FR Agent Access</label>
+</PermissionSet>

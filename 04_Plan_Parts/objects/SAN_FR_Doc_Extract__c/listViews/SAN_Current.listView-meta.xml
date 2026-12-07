@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SAN_Current</fullName>
+    <columns>NAME</columns>
+    <columns>Title__c</columns>
+    <columns>Part_No__c</columns>
+    <columns>Part_Count__c</columns>
+    <columns>Status__c</columns>
+    <columns>Source_Chars__c</columns>
+    <columns>Read_Ms__c</columns>
+    <columns>Contract_File_Id__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Part_Key__c</field>
+        <operation>contains</operation>
+        <value>|p3</value>
+    </filters>
+    <label>Current reading notes (version 3)</label>
+</ListView>

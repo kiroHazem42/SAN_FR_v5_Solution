@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Reads EVERY document of the selected Contract File in full (in the background, one part at a time). Version 5 (ask once): for the whole Alliance Summary (fullSummary true, presentation CARD_AUTO) it always returns the summary card (SUMMARY_CARD), already while the documents are read; the card goes on by itself from the reading to the summary written by code. For a section or a question it returns the manifest, the extracts and the item index.</description>
+    <developerName>SAN_FR_Get_Alliance_Digest_V5</developerName>
+    <invocationTarget>SAN_FR_GetAllianceDigest</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>SAN_FR_Get_Alliance_Digest_V5</localDeveloperName>
+    <masterLabel>Get Alliance Digest (Full Read, ask once)</masterLabel>
+    <progressIndicatorMessage>Reading every document of the alliance</progressIndicatorMessage>
+</GenAiFunction>

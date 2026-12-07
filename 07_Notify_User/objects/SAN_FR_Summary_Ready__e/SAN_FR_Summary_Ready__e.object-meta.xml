@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Full Read Alliance Summary: every document of a Contract File is read; the user in User_Id__c can ask for the summary. Listened to by the utility bar component sanFrReadyNotifier (pop-up).</description>
+    <eventType>HighVolume</eventType>
+    <label>SAN FR Summary Ready</label>
+    <pluralLabel>SAN FR Summary Ready</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

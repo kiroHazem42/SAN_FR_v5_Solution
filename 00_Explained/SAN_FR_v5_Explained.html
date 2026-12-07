@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Read v5 Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an architecture explainer for a solution architect, exact and calm
+   IDEA a series of scientific plates: the same specimen (the documents' text) drawn at each stage it passes
+   PICTURE a strip of the seven shapes the text takes from files to chat card; one plate per step below
+   COLOUR white ground, ink #10131a; prussian = code, carmine = AI call, grey = Data 360 (outside the code)
+   TYPE Literata 600 for titles, Literata for text, system mono for API names
+   LAYOUT title and finding across the top, strip full width beneath; steps as text left, plate right; stack under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#575e6e,#a3aaba);--rule:light-dark(#dfe2e8,#2a303b);--paper:light-dark(#f4f5f8,#171b23);--code:light-dark(#0b4f8a,#6db3f2);--ai:light-dark(#c1121f,#ff7077);--grey:light-dark(#7c828f,#8e95a3);--code-t:color-mix(in srgb,var(--code) 13%,var(--bg));--ai-t:color-mix(in srgb,var(--ai) 12%,var(--bg));--grey-t:color-mix(in srgb,var(--grey) 16%,var(--bg));--grey-d:color-mix(in srgb,var(--grey) 40%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--paper)}
+h1{font-weight:600;font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:24ch}
+h2{font-weight:600;font-size:clamp(22px,2.4vw,27px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18.5px;line-height:1.55;max-width:72ch}
+.small{font-size:14px;color:var(--mute)}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.nav{display:flex;gap:4px 18px;padding-block:12px;border-block:1px solid var(--rule);font-size:15px;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--code);color:var(--code)}
+@media(min-width:900px){.navband{position:sticky;top:0;background:var(--bg);z-index:2}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:72ch}
+svg{display:block;width:100%;height:auto}
+.hero .scroll>svg{min-width:980px}
+.step .scroll>svg{min-width:420px}
+svg text{font-family:Literata,Georgia,serif;font-size:13px;fill:var(--ink)}
+svg .sm{font-size:12px}
+svg .b{font-weight:700}
+svg .mu{fill:var(--mute)}
+svg .tc{fill:var(--code)}
+svg .ta{fill:var(--ai)}
+svg .tg{fill:var(--grey)}
+svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.fc{fill:var(--code-t);stroke:var(--code)}
+.fa{fill:var(--ai-t);stroke:var(--ai)}
+.fg{fill:var(--grey-t);stroke:var(--grey)}
+.fp{fill:var(--paper);stroke:var(--rule)}
+.fb{fill:var(--bg);stroke:var(--ink)}
+.tile{fill:var(--grey-t);stroke:var(--grey);stroke-width:.5}
+.sl0{fill:var(--grey-t)}
+.sl1{fill:var(--grey-d)}
+.nl{stroke:var(--ai);stroke-width:.9}
+.cl{stroke:var(--code);stroke-width:1.6}
+.gl{stroke:var(--grey);stroke-width:.9}
+.ln{stroke:var(--mute);fill:none;stroke-width:1.2}
+.ar{stroke:var(--mute);fill:none;stroke-width:1.5;marker-end:url(#ah)}
+.ahp{fill:var(--mute)}
+.hl{fill:none;stroke:var(--ink);stroke-width:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border:1px solid;display:inline-block}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:18px;margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+.k b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;white-space:nowrap}
+.k span{font-size:14px;color:var(--mute)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,48px);align-items:start;border-top:1px solid var(--rule);padding-block:34px}
+.step:first-child{border-top:0;padding-top:8px}
+@media(max-width:900px){.step{grid-template-columns:minmax(0,1fr)}}
+.where{font-size:14px;color:var(--mute);margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule)}
+.where code{font-size:13px;color:var(--ink)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;margin:4px 0 12px}
+.nums span{white-space:nowrap}
+.nums b{font-weight:700}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:70ch}
+li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom-color:var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.tl{margin-top:14px}
+.tlr{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.trk{position:relative;height:16px;background:var(--bg);border:1px solid var(--rule)}
+.trk i{position:absolute;top:0;bottom:0}
+.tlr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}.tlr{grid-template-columns:minmax(0,1fr) auto}.tlr .trk{grid-column:1/-1;grid-row:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahp"/></marker></defs></svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>How Full Read v5 turns every document into one Alliance Summary</h1>
+  <p class="lead">The user asks once, and the agent only starts the work. Background jobs cut every document into parts of up to 100,000 characters, and GPT-4.1 takes notes on each part, labelling every note with one of 85 topics. Code then files the notes by topic. GPT-4.1 writes each of the 12 sections from its own notes, and code assembles the summary. A card in the chat shows it all, from the first answer: reading, then writing, then the summary, without the user asking again.</p>
+  <p class="small">Worked example: alliance MAC00001 (made up), with two contractual documents of 500,000 characters each. Times and sizes come from the sandbox runs; token counts are estimates (about 4 characters per token).</p>
+  <figure style="margin-top:22px">
+   <div class="scroll">
+    <svg viewBox="0 0 1190 270" role="img" aria-label="The text of the documents changes shape seven times: 2 files, about 602 chunks, 12 parts, 12 sets of notes, 85 topics, 12 sections, 1 summary.">
+     <g>
+      <rect class="fg" x="30" y="38" width="74" height="100" rx="3"/>
+      <text x="40" y="56" class="sm b">C01</text>
+      <line class="gl" x1="40" x2="94" y1="70" y2="70"/><line class="gl" x1="40" x2="90" y1="80" y2="80"/><line class="gl" x1="40" x2="94" y1="90" y2="90"/><line class="gl" x1="40" x2="84" y1="100" y2="100"/>
+      <rect class="fg" x="62" y="62" width="74" height="100" rx="3"/>
+      <text x="72" y="80" class="sm b">C02</text>
+      <line class="gl" x1="72" x2="126" y1="94" y2="94"/><line class="gl" x1="72" x2="122" y1="104" y2="104"/><line class="gl" x1="72" x2="126" y1="114" y2="114"/><line class="gl" x1="72" x2="116" y1="124" y2="124"/><line class="gl" x1="72" x2="126" y1="134" y2="134"/><line class="gl" x1="72" x2="110" y1="144" y2="144"/>
+     </g>
+     <g id="h-chunks"></g><g id="h-parts"></g><g id="h-notes"></g><g id="h-bins"></g><g id="h-secs"></g><g id="h-sum"></g><g id="h-arrows"></g>
+     <g id="h-labels"></g>
+    </svg>
+   </div>
+   <div class="legend"><span><i style="background:var(--grey-t);border-color:var(--grey)"></i>Data 360 (outside the code, read only)</span><span><i style="background:var(--code-t);border-color:var(--code)"></i>Code (Apex, no AI)</span><span><i style="background:var(--ai-t);border-color:var(--ai)"></i>AI call (GPT-4.1)</span></div>
+   <figcaption>The same text changes shape seven times between the files and the card. Every step below draws one of these changes.</figcaption>
+  </figure>
+  <div class="k">
+   <div><b>1 question</b><span>asked once; the card goes on by itself</span></div>
+   <div><b>24 AI calls</b><span>12 to read the parts, 12 to write the sections</span></div>
+   <div><b>≈ 2–3 min</b><span>from the question to the summary, first time</span></div>
+   <div><b>instant</b><span>the same user again, same files</span></div>
+   <div><b>0 retries</b><span>in 87 parts read in the sandbox</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="band navband" style="padding-block:0"><div class="wrap nav scroll">
+ <a href="#v5">What v5 changes</a><a href="#question">1 Question</a><a href="#chunks">2 Chunks</a><a href="#parts">3 Parts</a><a href="#jobs">4 Jobs</a><a href="#notes">5 Notes</a><a href="#filing">6 Filing</a><a href="#sections">7 Sections</a><a href="#assembly">8 Assembly</a><a href="#card">9 Card</a><a href="#timing">Timing</a><a href="#reuse">Reuse</a><a href="#design">Why this design</a><a href="#reference">Data and limits</a><a href="#open">Open points</a><a href="#codemap">Code map</a>
+</div></nav>
+
+<section class="band alt" id="v5"><div class="wrap">
+ <h2>What version 5 changes: the user asks only once</h2>
+ <p>Reading, notes, filing, writing and assembly are the same code as in version 4, with the same AI calls, limits, times and cost. Version 5 changes only how the user is answered, in two places: the first answer (step 1) and the moment every document is read (step 9).</p>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Moment</th><th>Version 4</th><th>Version 5</th></tr></thead>
+   <tbody>
+    <tr><td>First answer, documents still being read</td><td>Status <code>PREPARING</code> with the card. The agent says “Please stay in this chat …”.</td><td>Status <code>SUMMARY_CARD</code> at once, with the card in its reading state. The agent says “… you do not need to ask again”.</td></tr>
+    <tr><td>Every document is read</td><td>Bell: “… ask again: Alliance summary for …”. If the card is not on screen, a pop-up asks the user to ask again.</td><td>Bell: “… appears in the agent chat by itself”. If the card is not on screen, the utility bar opens the agent and asks for the user. The pop-up is only the fallback.</td></tr>
+    <tr><td>A section or a question</td><td><code>PREPARING</code> and the reading card while reading, then the answer</td><td>Unchanged</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="small" style="margin-top:10px">In the code: the agent sends <code>presentation = CARD_AUTO</code> instead of <code>CARD</code>; <code>SAN_FR_GetAllianceDigest</code> (ask-once branch), <code>SAN_FR_Notifier</code>, <code>SAN_FR_ReadyController.claimAutoAsk</code>, <code>sanFrReadyNotifier</code>; field <code>SAN_FR_Read_Request__c.Auto_Summary__c</code>. Versions 1 to 4 keep their own behaviour.</p>
+</div></section>
+
+<main class="band" style="padding-top:20px"><div class="wrap">
+
+ <section class="step" id="question">
+  <div>
+   <h2>Step 1. The agent only starts the work</h2>
+   <p>The user types “Alliance summary for MAC00001” in the Agentforce panel, once. Agent version 5 makes two action calls and writes nothing of the summary itself. Its reply is the action's message, exactly as returned, and the platform shows the summary card under it.</p>
+   <ul>
+    <li><b>Find Contract File</b> finds the alliance among those the user can open and reads its 9 MyAlliance tabs.</li>
+    <li><b>Get Alliance Digest</b>, with <code>fullSummary = true</code> and <code>presentation = CARD_AUTO</code>, lists the files, plans the parts, starts the reading and returns at once with the card “0 of 12 parts read”.</li>
+   </ul>
+   <p>It returns at once because the agent waits for every action. Reading 12 parts takes minutes and more callout time than one transaction allows (120 seconds), so the action hands the work to background jobs.</p>
+   <p><b>New in v5:</b> the first answer already has status <code>SUMMARY_CARD</code>, the same kind of answer as when every document is read. Version 4 first answered <code>PREPARING</code>. The agent never asks the user to ask again: the card goes on by itself from reading to writing to the summary.</p>
+   <div class="where">In the code: <code>SAN_AllianceSummaryFR_5.agent</code> · <code>SAN_GetAllianceSummaryData</code> · <code>SAN_FR_GetAllianceDigest</code> (ask-once branch; action description <code>SAN_FR_Get_Alliance_Digest_V5</code>)</div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 276" role="img" aria-label="The user asks once; the agent calls Find Contract File and Get Alliance Digest with CARD_AUTO, which returns SUMMARY_CARD at once; the agent gives the message as returned, and the card appears.">
+     <rect class="fp" x="200" y="8" width="250" height="34" rx="16"/>
+     <text x="325" y="30" text-anchor="middle">Alliance summary for MAC00001</text>
+     <text x="10" y="66" class="b">Agent v5</text>
+     <text x="450" y="66" class="sm mu" text-anchor="end">asked once</text>
+     <rect class="fc" x="10" y="76" width="300" height="46" rx="6"/>
+     <text x="22" y="95" class="b tc">Find Contract File</text>
+     <text x="22" y="113" class="sm mu">alliance + its 9 MyAlliance tabs</text>
+     <text x="322" y="104" class="sm mu">user's access</text>
+     <rect class="fc" x="10" y="130" width="300" height="46" rx="6"/>
+     <text x="22" y="149" class="b tc">Get Alliance Digest</text>
+     <text x="22" y="167" class="sm mu">fullSummary = true · CARD_AUTO</text>
+     <text x="322" y="150" class="sm mu">returns at once</text>
+     <text x="322" y="166" class="sm b tc">SUMMARY_CARD</text>
+     <rect class="fp" x="10" y="188" width="440" height="34" rx="16"/>
+     <text x="24" y="210" class="sm">“… you do not need to ask again” (message as returned)</text>
+     <rect class="fb" x="10" y="232" width="330" height="36" rx="6"/>
+     <text x="24" y="255" class="sm b">Summary card</text>
+     <text x="116" y="255" class="sm mu">0 of 12 parts read</text>
+     <rect class="fp" x="250" y="246" width="76" height="8" rx="4"/>
+    </svg>
+   </div>
+   <figcaption>Two action calls, one message, one card. Everything after this runs without the agent, and the user does not ask again.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="chunks">
+  <div>
+   <h2>Step 2. The documents are already cut into chunks</h2>
+   <p>The program never opens the PDF. When a file is indexed, Data 360 extracts its text and cuts it into chunks in the search index <code>SAN_Contract_Docs_v2</code>, 1,662 characters on average.</p>
+   <p>The planner lists the files of the Contract File in the user's permissions (<code>WITH USER_MODE</code>). It then asks Data 360 only for the sequence number and size of every chunk: 500,000 ÷ 1,662 ≈ 301 chunks per document.</p>
+   <p>A file with no chunks (a scan, a .doc or .msg file, or one not indexed yet) goes to “Documents not read”, with the reason.</p>
+   <div class="where">In the code: <code>SAN_FR_Planner.plan</code> · <code>SAN_FR_Data360.chunkSizes</code> (read only; Data 360 is never changed)</div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 190" role="img" aria-label="Document C01 of 500,000 characters is a row of 301 chunks; three of them are enlarged.">
+     <text x="10" y="16" class="sm b">C01 · 500,000 characters · 301 chunks</text>
+     <g id="s2-bar"></g>
+     <rect class="hl" x="183.5" y="22" width="5.4" height="44"/>
+     <path class="ln" d="M183.5 66 L90 110 M188.9 66 L370 110"/>
+     <rect class="fg" x="90" y="110" width="88" height="44" rx="3"/>
+     <rect class="fg" x="186" y="110" width="88" height="44" rx="3"/>
+     <rect class="fg" x="282" y="110" width="88" height="44" rx="3"/>
+     <text x="134" y="137" class="sm" text-anchor="middle">chunk 120</text>
+     <text x="230" y="137" class="sm b" text-anchor="middle">chunk 121</text>
+     <text x="326" y="137" class="sm" text-anchor="middle">chunk 122</text>
+     <text x="230" y="180" class="sm mu" text-anchor="middle">each chunk: sequence number, text, page · ≈ 1,662 characters</text>
+    </svg>
+   </div>
+   <figcaption>One bar per document, one slice per chunk, in reading order. C02 looks the same.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="parts">
+  <div>
+   <h2>Step 3. Chunks are grouped into parts of up to 100,000 characters</h2>
+   <p>The planner adds chunks in order until the next one would pass 100,000 characters (setting <code>PartChars</code>). A chunk is never split. About 60 chunks (≈ 99,720 characters) fit, so each document gives 5 full parts and a last part of about 1,400 characters: 12 parts in all. Real chunk sizes vary, so a document of this size can also give 5 or 7 parts.</p>
+   <p>Each part becomes one <code>SAN_FR_Doc_Extract__c</code> record (PENDING) with a <b>part key</b>. The key makes reading reusable: the same file version, cut the same way and read with the same instructions, is never read twice, for any user. A new file version, or new reading instructions (<code>PROMPT_VERSION</code>), gives new keys and so new reads.</p>
+   <div class="where">In the code: <code>SAN_FR_Planner</code> · <code>SAN_FR_Settings</code> + <code>SAN_FR_Setting.Default</code> · object <code>SAN_FR_Doc_Extract__c</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 212" role="img" aria-label="The 301 chunks of C01 grouped into parts P1 to P5 of 60 chunks and a small P6; part 3 has the key shown.">
+     <g id="s3-bar"></g>
+     <g id="s3-parts"></g>
+     <path class="ln" d="M229.3 100 V140"/>
+     <text x="230" y="156" class="mono" text-anchor="middle">068…|3|6|121-180|99720|p3</text>
+     <rect class="fp" x="95" y="172" width="270" height="30" rx="15"/>
+     <text x="230" y="192" class="mono" text-anchor="middle">SAN_FR_Doc_Extract__c · PENDING</text>
+    </svg>
+   </div>
+   <figcaption>Part 3 of C01 and its key: file version | part 3 | of 6 | chunks 121–180 | 99,720 characters | reading instructions v3.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="jobs">
+  <div>
+   <h2>Step 4. Twelve parts are dealt to six background jobs</h2>
+   <p>Dispatch marks the 12 parts QUEUED, sorts them largest first and deals them like cards over 6 chains (setting <code>ParallelJobs</code>): job 1 gets the 1st and 7th part, job 2 the 2nd and 8th, and so on. Each chain is a Queueable. One run reads one part and saves it, then queues the next run with the rest of its list.</p>
+   <ul>
+    <li><b>One part per run:</b> every run is its own transaction with its own 120-second callout limit, and one AI call on a full part takes 32 to 56 seconds.</li>
+    <li><b>Chains fixed at dispatch:</b> a Queueable can start only one follow-on job, so only the action can start several chains.</li>
+    <li><b>Retries:</b> a failed part goes to the back of its chain and is tried again, up to 3 times (one minute later when it is the last one). A chain that stops moving for 20 minutes is dispatched again on the next request.</li>
+   </ul>
+   <div class="where">In the code: <code>SAN_FR_GetAllianceDigest.dispatch</code> · <code>SAN_FR_ExtractJob</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 262" role="img" aria-label="Six jobs, each reading two parts one after the other; jobs 5 and 6 get the two small last parts.">
+     <g id="s4-lanes"></g>
+     <path class="ln" d="M66 232 H412 M66 228 V236 M239 228 V236 M412 228 V236"/>
+     <text x="152" y="252" class="sm mu" text-anchor="middle">round 1</text>
+     <text x="325" y="252" class="sm mu" text-anchor="middle">round 2</text>
+    </svg>
+   </div>
+   <figcaption>Block length is the number of characters. Jobs 5 and 6 finish early because their second part is the small last part of a document. The order among parts of equal size is illustrative.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="notes">
+  <div>
+   <h2>Step 5. The AI reads one part and writes notes</h2>
+   <p>The job fetches the text of the part's chunks from Data 360, adds <code>[page n]</code> markers, and sends one message to GPT-4.1 through the Salesforce Models API. The message is fixed in Apex: the reading rules, the list of 85 topics, a “read again” list of often-missed topics, then the part's text.</p>
+   <p>The rules: one fact per line; start with the topic code; copy amounts, dates and periods exactly; end with the clause or page; never write that something is missing. Contractual documents get topic codes; other documents mark status facts with <code>[S]</code>.</p>
+   <p>The answer is saved as the part's notes (<code>Extract__c</code>) and the part becomes DONE. Each part is read on its own: the reader of part 4 does not see parts 1 to 3.</p>
+   <div class="nums"><span>In <b>≈ 106,500</b> characters ≈ 27,000 tokens</span><span>Out <b>≈ 40,000</b> characters ≈ 10,000 tokens</span><span><b>32–56 s</b> per full part</span></div>
+   <div class="where">In the code: <code>SAN_FR_ExtractJob.prompt</code> · <code>SAN_FR_Llm</code> (the only class that calls the model) · <code>SAN_FR_Items.checklist</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 300" role="img" aria-label="Rules, topics and part text go into GPT-4.1; notes come out; each note line has a topic code, the document's words and a reference.">
+     <text x="10" y="16" class="sm b">In · ≈ 106,500 characters</text>
+     <rect class="fc" x="10" y="24" width="14" height="26"/>
+     <rect class="fc" x="24" y="24" width="14" height="26"/>
+     <rect class="fg" x="38" y="24" width="412" height="26"/>
+     <text x="10" y="68" class="sm tc">rules + topics 6,800</text>
+     <text x="450" y="68" class="sm tg" text-anchor="end">part text 99,700</text>
+     <path class="ar" d="M230 74 V90"/>
+     <rect class="fa" x="130" y="94" width="200" height="40" rx="6"/>
+     <text x="230" y="119" class="b ta" text-anchor="middle">GPT-4.1 · 32–56 s</text>
+     <path class="ar" d="M230 134 V150"/>
+     <text x="10" y="168" class="sm b">Out · ≈ 40,000 characters of notes</text>
+     <rect class="fp" x="10" y="176" width="440" height="54" rx="4"/>
+     <text x="20" y="197" class="mono b">### 9 Term, Renewal &amp; Termination</text>
+     <text x="20" y="218" class="mono">- [9.4] Either party may terminate on insolvency [cl. 14.3]</text>
+     <rect class="fc" x="10" y="244" width="60" height="28" rx="3"/>
+     <text x="40" y="262" class="mono" text-anchor="middle">[9.4]</text>
+     <rect class="fp" x="76" y="244" width="270" height="28" rx="3"/>
+     <text x="211" y="262" class="sm" text-anchor="middle">Either party may terminate on insolvency</text>
+     <rect class="fp" x="352" y="244" width="98" height="28" rx="3"/>
+     <text x="401" y="262" class="mono" text-anchor="middle">[cl. 14.3]</text>
+     <text x="40" y="290" class="sm tc" text-anchor="middle">topic code</text>
+     <text x="211" y="290" class="sm mu" text-anchor="middle">the document's own words</text>
+     <text x="401" y="290" class="sm mu" text-anchor="middle">reference</text>
+    </svg>
+   </div>
+   <figcaption>One part in, one page of notes out. The rest of the program relies on the three pieces of every note line.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="filing">
+  <div>
+   <h2>Step 6. Code files every note line under its topics</h2>
+   <p>Each writing job reloads the notes: the parts are joined in order per document, and documents are numbered C01, C02 … (contractual, oldest first) and N01 … (other documents, newest first).</p>
+   <p><code>SAN_FR_Items</code> reads the codes at the start of every line and files the line under those topics:</p>
+   <ul>
+    <li><b>TAG</b>: a line with one or two codes. Strong evidence for the topic.</li>
+    <li><b>WEAK</b>: a line with three or more codes. Also, when a document has no TAG line for a topic, a line that contains one of the topic's keywords.</li>
+    <li>Lines marked <code>[0]</code> or <code>[S]</code> carry no topic code; they reach a topic only as a WEAK keyword match.</li>
+   </ul>
+   <p>Each topic keeps up to 30 TAG and 6 WEAK lines of up to 1,500 characters. No AI is used here. This is how ≈ 400,000 characters of notes become ≈ 46,000 characters for one section.</p>
+   <div class="where">In the code: <code>SAN_FR_GetAllianceDigest.completeDigest</code> · <code>SAN_FR_Items.evidence</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 190" role="img" aria-label="Five note lines and the topics each is filed under: TAG, WEAK or not filed.">
+     <g id="s6-rows"></g>
+    </svg>
+   </div>
+   <figcaption>The topic code works as a filing label: code routes each line without reading its meaning.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="sections">
+  <div>
+   <h2>Step 7. The AI writes each section from its own topic lines</h2>
+   <p>When all parts are read, the service creates 13 <code>SAN_FR_Summary_Part__c</code> records (0 for the whole summary, 1 to 12 for the sections) and starts 6 jobs, 2 sections each. One run writes one section with one AI call.</p>
+   <p>The writer gets only its section's topic lines, the MyAlliance data (up to 40,000 characters) and fixed rules. It must answer in JSON: for each topic, found or not, 1 to 3 facts with their sources, what an amendment changed, and any conflict.</p>
+   <p>Code checks the JSON before saving it. If the AI fails 3 times, the section is built from the reader's lines only, with a note. If a new document is filed meanwhile, the build is marked STALE and the user asks again.</p>
+   <div class="nums"><span>In <b>≈ 46,000</b> characters ≈ 11,500 tokens</span><span>Out <b>3,400–12,500</b> characters of JSON</span><span><b>4–21 s</b> per section</span></div>
+   <div class="where">In the code: <code>SAN_FR_SummaryService.start</code> · <code>SAN_FR_SummaryJob.writeSection</code> · <code>SAN_FR_SummaryBuilder.prompt</code> and <code>.check</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 310" role="img" aria-label="Section 9: topic lines, MyAlliance data and rules go to GPT-4.1, which returns JSON; code checks it and saves section 9.">
+     <rect class="fc" x="10" y="8" width="176" height="46" rx="5"/>
+     <text x="20" y="27" class="b tc">Topic lines 9.1–9.10</text>
+     <text x="20" y="45" class="sm mu">TAG + WEAK, from C01, C02</text>
+     <rect class="fp" x="10" y="62" width="176" height="46" rx="5"/>
+     <text x="20" y="81" class="b">MyAlliance data</text>
+     <text x="20" y="99" class="sm mu">≤ 40,000 characters</text>
+     <rect class="fc" x="10" y="116" width="176" height="46" rx="5"/>
+     <text x="20" y="135" class="b tc">Rules + JSON format</text>
+     <text x="20" y="153" class="sm mu">fixed in Apex</text>
+     <path class="ar" d="M186 31 C200 31 200 80 212 82"/>
+     <path class="ar" d="M186 85 H212"/>
+     <path class="ar" d="M186 139 C200 139 200 90 212 88"/>
+     <rect class="fa" x="214" y="62" width="100" height="46" rx="6"/>
+     <text x="264" y="82" class="b ta" text-anchor="middle">GPT-4.1</text>
+     <text x="264" y="99" class="sm mu" text-anchor="middle">4–21 s</text>
+     <path class="ar" d="M314 85 H330"/>
+     <rect class="fp" x="332" y="8" width="118" height="154" rx="4"/>
+     <text x="340" y="28" class="mono">{"items":[{</text>
+     <text x="347" y="43" class="mono">"code":"9.4",</text>
+     <text x="347" y="58" class="mono">"found":true,</text>
+     <text x="347" y="73" class="mono">"facts":[{</text>
+     <text x="354" y="88" class="mono">"text":"…",</text>
+     <text x="354" y="103" class="mono">"sources":[{</text>
+     <text x="361" y="118" class="mono">"doc":"C01",</text>
+     <text x="361" y="133" class="mono">"ref":"14.3"</text>
+     <text x="340" y="148" class="mono">}]}]}]}</text>
+     <path class="ar" d="M391 162 V178"/>
+     <rect class="fc" x="10" y="180" width="440" height="82" rx="5"/>
+     <text x="20" y="199" class="b tc">Code checks</text>
+     <text x="20" y="219" class="sm">✓ source: C01, C02 or MyAlliance</text>
+     <text x="20" y="237" class="sm">✓ “sixty (60)” keeps its (60)</text>
+     <text x="20" y="255" class="sm">✓ missing period added</text>
+     <text x="250" y="219" class="sm">✓ amendment kept</text>
+     <text x="250" y="237" class="sm">✓ “not specified” removed</text>
+     <text x="250" y="255" class="sm">✓ labelled topic is found</text>
+     <path class="ar" d="M230 262 V276"/>
+     <rect class="fp" x="60" y="278" width="340" height="26" rx="13"/>
+     <text x="230" y="296" class="mono" text-anchor="middle">SAN_FR_Summary_Part__c · 9 · DONE</text>
+    </svg>
+   </div>
+   <figcaption>Section 9 as an example: three inputs, one AI call, six code checks, one record.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="assembly">
+  <div>
+   <h2>Step 8. Code assembles the 12 sections into one summary</h2>
+   <p>Each finished section calls <code>sectionFinished</code>. The job that finishes the last one locks record 0 (<code>SELECT … FOR UPDATE</code>) so the summary is written exactly once. It loads the 12 sections, and <code>render()</code> writes the layout: header and counts, Documents read, the 12 sections each ending with its ✅ or 🔍 block, Also read, Documents not read, and the AI note.</p>
+   <p>Counts, found and not-found blocks and document lists are computed by code, so they cannot be miscounted. Topics shared by two sections (3.4 and 6.6, 2.9 and 3.6) are written once. The result is saved as Markdown and HTML on record 0, up to 262,000 characters each, and record 0 becomes READY. Real: 35 seconds after the writing started.</p>
+   <div class="where">In the code: <code>SAN_FR_SummaryService.sectionFinished</code> · <code>SAN_FR_SummaryBuilder.render</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 266" role="img" aria-label="Twelve section records are assembled by code into record 0, the whole summary, which becomes READY.">
+     <text x="10" y="16" class="sm b">Records 1–12</text>
+     <g id="s8-cards"></g>
+     <text x="10" y="186" class="sm mu">The last job to finish</text>
+     <text x="10" y="202" class="sm mu">locks record 0</text>
+     <path class="ar" d="M142 95 H196"/>
+     <rect class="fb" x="200" y="8" width="250" height="230" rx="6"/>
+     <text x="212" y="28" class="b">Alliance Summary · MAC00001</text>
+     <line class="ln" x1="212" x2="438" y1="36" y2="36"/>
+     <text x="212" y="54" class="sm mu">counts · Documents read</text>
+     <text x="212" y="74" class="sm">12 sections, each with its block</text>
+     <g id="s8-lines"></g>
+     <text x="212" y="208" class="sm">Also read · Documents not read</text>
+     <text x="212" y="226" class="sm mu">AI note</text>
+     <text x="325" y="258" class="sm b tc" text-anchor="middle">Markdown + HTML · ≤ 262,000 · READY</text>
+    </svg>
+   </div>
+   <figcaption>The AI wrote the facts; code decides where they go, counts them and lists the documents.</figcaption>
+  </figure>
+ </section>
+
+ <section class="step" id="card">
+  <div>
+   <h2>Step 9. The card shows progress, then the summary, without a second question</h2>
+   <p>The card is an LWC (<code>sanFrSummaryCard</code>) registered as a Lightning type, so the agent panel can show it under the reply. Every 10 seconds it calls <code>SAN_FR_SummaryController.poll</code>. The answer is first the reading progress, then the writing progress, then the summary HTML. That same check starts the writing as soon as every part is read. Copy gives the Markdown. The card stops checking after about an hour (400 checks).</p>
+   <p>When the last part is read, <code>SAN_FR_Notifier</code> sends a Salesforce notification (bell) and a platform event. In v5 the bell says the summary “appears in the agent chat by itself”. What happens next depends on whether the card is on screen:</p>
+   <ul>
+    <li><b>Card on screen</b> (it checked in the last 90 seconds): nothing else happens. The card goes on by itself to the writing and the summary.</li>
+    <li><b>User left the chat:</b> the utility bar (<code>sanFrReadyNotifier</code>) opens the agent panel and sends “Alliance summary for MAC00001” for the user. The agent answers with the card, which now shows the summary. A row lock makes sure it is sent only once, even with several browser tabs open.</li>
+    <li><b>Fallback:</b> if the utility bar cannot send, or the agent has not answered 180 seconds later, the pop-up of version 4 opens.</li>
+   </ul>
+   <div class="where">In the code: <code>sanFrSummaryCard</code> + Lightning type · <code>SAN_FR_SummaryController</code> · <code>SAN_FR_Notifier</code> · <code>sanFrReadyNotifier</code> · <code>SAN_FR_ReadyController.getInbox</code> and <code>.claimAutoAsk</code> · fields <code>Auto_Summary__c</code>, <code>Auto_Asked_At__c</code></div>
+  </div>
+  <figure>
+   <div class="scroll">
+    <svg viewBox="0 0 460 462" role="img" aria-label="Three states of the card: reading, writing, ready with a Copy button. Below, when every part is read: if the card is on screen it goes on by itself; if the user left the chat, the utility bar asks the agent for the user, and the agent replies with the card showing the summary. If that fails, the pop-up opens.">
+     <g id="s9-cards"></g>
+     <path class="ar" d="M142 85 H161"/>
+     <path class="ar" d="M297 85 H316"/>
+     <text x="230" y="188" class="sm mu" text-anchor="middle">poll() every 10 s, until the summary is shown</text>
+     <line class="ln" x1="10" x2="450" y1="204" y2="204"/>
+     <text x="10" y="226" class="sm b">When every part is read</text>
+     <g id="s9-lanes"></g>
+     <text x="230" y="452" class="sm mu" text-anchor="middle">Cannot send, or no answer in 180 s → the v4 pop-up opens</text>
+    </svg>
+   </div>
+   <figcaption>Top: three states of the same card, in the order the user sees them. Bottom: what v5 does when the reading ends, so that the user never has to ask again.</figcaption>
+  </figure>
+ </section>
+</div></main>
+
+<section class="band alt" id="timing"><div class="wrap">
+ <h2>About 2 to 3 minutes from question to summary</h2>
+ <p>The two reading rounds take most of the time; writing the 12 sections takes about 35 seconds. Bars are drawn to time scale, using the middle of each measured range.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="reuse"><div class="wrap two">
+ <div>
+  <h2>Notes are shared; each summary is built per user</h2>
+  <p>Two keys decide what is done again:</p>
+  <ul>
+   <li><b>Part key</b> (file version, cut, reading instructions). Notes are shared by all users: a part already read is never read again.</li>
+   <li><b>Build key</b> (user, Contract File, summary version 6, file versions, part keys). Each user gets a summary built from the files and MyAlliance data that user can see, so another user's summary is written again from the shared notes.</li>
+  </ul>
+  <p class="small">Access: files and the Contract File are read <code>WITH USER_MODE</code>; MyAlliance data is read in the user's permissions. The note store is read only through the files the user can see.</p>
+ </div>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th></th><th>First time</th><th>Same user again</th><th>Another user</th></tr></thead>
+   <tbody>
+    <tr><td>AI calls</td><td class="n">24</td><td class="n">0</td><td class="n">12 (writing)</td></tr>
+    <tr><td>Tokens sent</td><td class="n">≈ 410,000</td><td class="n">0</td><td class="n">≈ 140,000</td></tr>
+    <tr><td>Tokens written</td><td class="n">≈ 125,000</td><td class="n">0</td><td class="n">≈ 25,000</td></tr>
+    <tr><td>Time</td><td class="n">≈ 2–3 min</td><td class="n">instant</td><td class="n">≈ 35 s – 1 min</td></tr>
+   </tbody>
+  </table>
+  <p class="small" style="margin-top:8px">Estimates for the worked example, built from the measured figures above.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="design"><div class="wrap">
+ <h2>Why it is built this way</h2>
+ <div class="two">
+  <ul>
+   <li><b>Answer at once, work in the background.</b> The agent waits for its actions, so the minutes of work run in Queueable chains and the action returns in seconds.</li>
+   <li><b>One AI call per transaction.</b> Each run stays inside the 120-second callout limit, and a failure costs one part or one section, which is retried.</li>
+   <li><b>Parts, not documents.</b> A document of any size is read the same way; every read is about 27,000 tokens.</li>
+   <li><b>Ask once (v5).</b> The first answer is already the card that ends with the summary. If the user leaves the chat, the utility bar asks for them, so nobody has to come back and ask again.</li>
+  </ul>
+  <ul>
+   <li><b>A topic code on every note.</b> Code routes notes to sections without another AI pass, so each writer sees about 46,000 characters instead of 400,000.</li>
+   <li><b>Layout by code.</b> Counts, found and not-found blocks and document lists cannot be miscounted; the AI only writes facts, and code checks them.</li>
+   <li><b>Notes shared, summary per user.</b> Reading is paid once per file version; access is respected because every summary is built for one user.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="reference"><div class="wrap">
+ <h2>Where the data lives</h2>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Record</th><th>One per</th><th>Holds</th><th>Written by</th></tr></thead>
+   <tbody>
+    <tr><td><code>SAN_FR_Doc_Extract__c</code></td><td>part</td><td>part key, chunk range, status, notes, attempts, reading time</td><td>Planner creates it; ExtractJob fills it</td></tr>
+    <tr><td><code>SAN_FR_Summary_Part__c</code></td><td>section, plus record 0</td><td>1–12: section JSON; 0: whole summary as Markdown and HTML</td><td>SummaryService, SummaryJob</td></tr>
+    <tr><td><code>SAN_FR_Read_Request__c</code></td><td>request (user × Contract File)</td><td>who waits, progress, notified, seen, card on screen; v5: asked once (<code>Auto_Summary__c</code>), sent for the user (<code>Auto_Asked_At__c</code>)</td><td>Notifier, controllers</td></tr>
+    <tr><td><code>SAN_FR_Summary_Ready__e</code></td><td>event</td><td>“reading finished”, for the utility-bar pop-up</td><td>Notifier</td></tr>
+    <tr><td><code>SAN_FR_Setting__mdt</code> · Default</td><td>org</td><td>model, part size, jobs, attempts, notes cap, Data 360 names</td><td>admin (deployed)</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <h2 style="margin-top:34px">Settings and limits</h2>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>What</th><th>Value</th><th>Where</th><th>Controls</th></tr></thead>
+   <tbody>
+    <tr><td>AI model</td><td>GPT-4.1 (<code>sfdc_ai__DefaultGPT41</code>)</td><td>setting <code>Model__c</code></td><td>both AI steps</td></tr>
+    <tr><td>Part size</td><td class="n">100,000 characters</td><td>setting <code>PartChars__c</code></td><td>text per reading call</td></tr>
+    <tr><td>Parallel jobs</td><td class="n">6</td><td>setting <code>ParallelJobs__c</code></td><td>chains, for reading and for writing</td></tr>
+    <tr><td>Attempts</td><td class="n">3</td><td>setting <code>MaxAttempts__c</code></td><td>per part and per section</td></tr>
+    <tr><td>Notes cap</td><td class="n">3,000,000 characters</td><td>setting <code>MaxDigestChars__c</code></td><td>notes used for the summary; past it a document is “NOT INCLUDED”</td></tr>
+    <tr><td>Lines per topic</td><td class="n">30 TAG + 6 WEAK</td><td><code>SAN_FR_Items</code></td><td>writer input; each line ≤ 1,500 characters</td></tr>
+    <tr><td>MyAlliance data</td><td class="n">40,000 characters</td><td><code>SAN_FR_SummaryBuilder</code></td><td>per section</td></tr>
+    <tr><td>Facts per topic</td><td class="n">3</td><td><code>SAN_FR_SummaryBuilder</code></td><td>each ≤ 1,200 characters</td></tr>
+    <tr><td>Summary size</td><td class="n">262,000 characters</td><td>record 0, 2 fields × 131,072</td><td>Markdown and HTML</td></tr>
+    <tr><td>Card checks</td><td class="n">every 10 s</td><td><code>sanFrSummaryCard</code></td><td>stops after about 1 hour</td></tr>
+    <tr><td>Ask for the user (v5)</td><td class="n">90 s / 180 s</td><td>code</td><td>card seen in the last 90 s: nothing is sent; no answer 180 s after sending: pop-up</td></tr>
+    <tr><td>Restart</td><td class="n">20 / 15 min</td><td>code</td><td>a stalled reading / writing chain is started again</td></tr>
+    <tr><td>Callout time</td><td class="n">120 s</td><td>Salesforce</td><td>per transaction; the reason for one AI call per run</td></tr>
+   </tbody>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="open"><div class="wrap">
+ <h2>Open points for review</h2>
+ <ul>
+  <li><b>The agent's instructions are not used for the whole summary.</b> The reading and writing rules are copies fixed in Apex (<code>SAN_FR_ExtractJob.prompt</code>, <code>SAN_FR_SummaryBuilder</code>). Several agent rules are not applied in the card: MyAlliance tabs mapped to their sections, one fact in one section only, the agent's header and Focus line, and its conflict format.</li>
+  <li><b>Later amendments can be cut.</b> The writer keeps up to 30 TAG lines per topic, oldest document first, so with many documents the lines of a later amendment can be left out (bug A1).</li>
+  <li><b>Memory on very large alliances.</b> Every section job reloads all notes; a very large alliance could reach the 12 MB heap limit before the 3,000,000-character cap. The largest run so far is 87 parts.</li>
+  <li><b>Each part is read alone.</b> A definition in part 1 is not visible to the reader of part 4.</li>
+  <li><b>Card on the first answer.</b> In the real panel on 7 Dec 2026, the v4 card did not appear under the first answer while reading; it appeared once every document was read. The cause is not known. Version 5 answers the first time with the same kind of answer as the one that showed (<code>SUMMARY_CARD</code>), and the utility bar asks for the user if the card is not on screen. To be confirmed in the panel with v5.</li>
+  <li><b>Asking for the user relies on an undocumented use.</b> The utility bar sends the question with <code>lightning/accApi</code> (<code>open</code> and <code>execute</code>). Salesforce does not document this use from a utility bar. If it stops working, the bell and the pop-up remain.</li>
+  <li><b>Only where the utility bar is.</b> The utility-bar item “Alliance Summary status” is in the utility bars of two apps (<code>Bali_Admin_App_UtilityBar1</code>, <code>Bali_Partnering_App_UtilityBar</code>). In any other app the user gets the bell, but nothing asks for them.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="codemap"><div class="wrap">
+ <h2>Code map</h2>
+ <p>Repository <code>SAN_FR_v5_Solution</code> holds every component of version 5, numbered in the order it is used. Each numbered folder is a package directory, so the repository deploys as it is (see its README).</p>
+ <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Folder</th><th>Role</th><th>Components</th></tr></thead>
+   <tbody>
+    <tr><td><code>01_Agent</code></td><td>understands the request, calls 2 actions</td><td><code>SAN_AllianceSummaryFR_5</code> (agent), <code>SAN_FR_Get_Alliance_Digest_V5</code> (action description)</td></tr>
+    <tr><td><code>02_Find_Contract_File</code></td><td>finds the alliance, reads MyAlliance</td><td><code>SAN_GetAllianceSummaryData</code></td></tr>
+    <tr><td><code>03_Get_Alliance_Digest</code></td><td>the action: progress, dispatch, card (asked once)</td><td><code>SAN_FR_GetAllianceDigest</code></td></tr>
+    <tr><td><code>04_Plan_Parts</code></td><td>files → chunks → parts</td><td><code>SAN_FR_Planner</code>, <code>SAN_FR_Data360</code>, <code>SAN_FR_Settings</code>, <code>SAN_FR_Setting__mdt</code> + Default, <code>SAN_FR_Doc_Extract__c</code></td></tr>
+    <tr><td><code>05_Read_Parts</code></td><td>AI reads a part, notes saved</td><td><code>SAN_FR_ExtractJob</code>, <code>SAN_FR_Llm</code>, <code>SAN_FR_Items</code></td></tr>
+    <tr><td><code>06_Card</code></td><td>progress, then the summary, in the chat</td><td><code>SAN_FR_SummaryCard</code>, <code>SAN_FR_SummaryController</code>, <code>SAN_FR_ReadingCard</code>, <code>SAN_FR_ReadyController</code>, <code>sanFrSummaryCard</code>, <code>sanFrReadingCard</code> + Lightning types</td></tr>
+    <tr><td><code>07_Notify_User</code></td><td>who waits, bell, asks for the user, pop-up</td><td><code>SAN_FR_Notifier</code>, <code>SAN_FR_WaitController</code>, <code>SAN_FR_Read_Request__c</code>, <code>SAN_FR_Summary_Ready__e</code>, notification type, <code>sanFrReadyNotifier</code>, <code>sanFrReadyModal</code>, 2 utility bars</td></tr>
+    <tr><td><code>08_Write_Summary</code></td><td>sections and layout</td><td><code>SAN_FR_SummaryService</code>, <code>SAN_FR_SummaryJob</code>, <code>SAN_FR_SummaryBuilder</code>, <code>SAN_FR_Summary_Part__c</code></td></tr>
+    <tr><td><code>09_Access</code></td><td>rights</td><td><code>SAN_FR_Access</code>, <code>SAN_FR_Agent_Access</code></td></tr>
+    <tr><td><code>10_Admin_Data_Viewer</code></td><td>app to look at the records (sandbox)</td><td><code>SAN_FR_Full_Read_Data</code> app, 3 tabs, 3 layouts, <code>SAN_FR_Data_Viewer</code></td></tr>
+    <tr><td><code>11_Tests</code></td><td>Apex tests</td><td><code>SAN_FR_Test</code>, <code>SAN_FR_V2Test</code>, <code>SAN_FR_V3Test</code>, <code>SAN_FR_V4Test</code>, <code>SAN_FR_V5Test</code>, <code>SAN_GetAllianceSummaryDataTest</code> (the V2–V4 tests cover code that version 5 shares)</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="small" style="margin-top:12px">Outside the code: the Data 360 search index <code>SAN_Contract_Docs_v2</code> (read only) and GPT-4.1 through the Salesforce Models API.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=(x,y,w,h,c,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}" ${ex}/>`;
+const T=(x,y,s,c='',a='')=>`<text x="${x}" y="${y}" class="${c}"${a?` text-anchor="${a}"`:''}>${s}</text>`;
+const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const set=(id,f)=>{try{$(id).innerHTML=f()}catch(e){}};
+
+/* hero strip */
+const X=[85,255,425,595,765,935,1105];
+set('h-chunks',()=>{let h='';[197,262].forEach((x0,g)=>{h+=T(x0+26,30,g?'C02':'C01','sm b','middle');for(let i=0;i<85;i++)h+=R(x0+(i%5)*11,38+Math.floor(i/5)*8.5,9,6,'tile')});return h});
+set('h-parts',()=>{let h='';[367,431].forEach((x0,g)=>{h+=T(x0+26,30,g?'C02':'C01','sm b','middle');for(let i=0;i<5;i++)h+=R(x0,38+i*26,52,23,'fc','rx="2"')+T(x0+26,54+i*26,'P'+(i+1),'sm','middle');h+=R(x0,168,52,4,'fc')});return h});
+set('h-notes',()=>{let h='';[537,601].forEach((x0,g)=>{h+=T(x0+26,30,g?'C02':'C01','sm b','middle');for(let i=0;i<6;i++){const y=38+i*24,full=i<5;h+=R(x0,y,52,full?19:8,'fa','rx="2"');if(full)for(let k=0;k<3;k++)h+=L(x0+6,y+5+k*4.5,x0+46-((i+k)%3)*8,y+5+k*4.5,'nl')}});return h});
+const ITEMS=[6,9,6,6,7,9,14,5,10,4,4,5];
+set('h-bins',()=>{let h='';ITEMS.forEach((n,s)=>{for(let i=0;i<n;i++)h+=R(702+i*9,38+s*11.5,7.5,7.5,'fc')});return h});
+set('h-secs',()=>{let h='';for(let i=0;i<12;i++){const x=874+(i%3)*43,y=38+Math.floor(i/3)*36;h+=R(x,y,36,28,'fa','rx="3"')+T(x+18,y+19,i+1,'sm','middle')}return h});
+set('h-sum',()=>{let h=R(1047,34,116,146,'fb','rx="6"')+R(1047,34,116,18,'fc','rx="6"');for(let i=0;i<12;i++){const y=64+i*9.4;h+=L(1056,y,1150-((i*37)%42),y,'cl')}return h});
+set('h-arrows',()=>X.slice(0,6).map(x=>`<path class="ar" d="M${x+68} 105 H${x+100}"/>`).join(''));
+const HL=[['2 files','Contract File','tg','1,000,000 chars'],['≈ 602 chunks','Data 360 index','tg','≈ 1,662 chars each'],['12 parts','code · Planner','tc','≤ 100,000 chars each'],['12 sets of notes','AI · 12 reads','ta','≈ 400,000 chars'],['85 topics','code · filing','tc','≤ 36 lines per topic'],['12 sections','AI · 12 writes','ta','JSON, checked by code'],['1 summary','code · layout','tc','≤ 262,000 chars']];
+set('h-labels',()=>HL.map((l,i)=>`<text x="${X[i]}" y="214" class="b" text-anchor="middle" style="font-size:14.5px">${l[0]}</text>`+T(X[i],236,l[1],l[2]+' b','middle')+T(X[i],256,l[3],'mu','middle')).join(''));
+
+/* step 2 and 3: one slice per chunk */
+const W=440/301;
+const bar=(y,h)=>{let s='';for(let i=0;i<301;i++)s+=R((10+i*W).toFixed(2),y,(W+.05).toFixed(2),h,i%2?'sl1':'sl0');return s};
+set('s2-bar',()=>bar(26,36));
+set('s3-bar',()=>bar(20,30));
+set('s3-parts',()=>{let h='';for(let g=0;g<6;g++){const s=g*60,e=Math.min(s+60,301),xs=10+s*W,xe=10+e*W;if(g<5){h+=`<path class="ln" d="M${(xs+1).toFixed(1)} 54 V60 H${(xe-1).toFixed(1)} V54"/>`;h+=R((xs+1).toFixed(1),68,(xe-xs-2).toFixed(1),30,'fc',g==2?'rx="2" style="stroke-width:2.2"':'rx="2"');h+=T(((xs+xe)/2).toFixed(1),88,'P'+(g+1),g==2?'sm b':'sm','middle')}else{h+=R((xs-.5).toFixed(1),68,2.5,30,'fc');h+=T(452,118,'P6 · ≈ 1,400 chars','sm mu','end')}}return h});
+
+/* step 4: lanes */
+const J=[['C01·P1','C02·P2'],['C01·P2','C02·P3'],['C01·P3','C02·P4'],['C01·P4','C02·P5'],['C01·P5','C01·P6'],['C02·P1','C02·P6']];
+set('s4-lanes',()=>J.map((p,i)=>{const y=14+i*36;let h=T(10,y+18,'Job '+(i+1),'sm b')+R(66,y,170,26,'fa','rx="3"')+T(151,y+17,p[0],'sm','middle');h+=p[1].endsWith('P6')?R(242,y,4,26,'fa')+T(254,y+17,p[1]+' · small last part','sm mu'):R(242,y,170,26,'fa','rx="3"')+T(327,y+17,p[1],'sm','middle');return h}).join(''));
+
+/* step 6: filing rows */
+const F=[['C01',['9.3','9.7'],'breach · 60 days','9.3 · 9.7 · TAG','tc'],['C01',['9.4'],'insolvency','9.4 · TAG','tc'],['C02',['9.1'],'term extended','9.1 · TAG','tc'],['C01',['2.6','6.2','8.4'],'work packages','3 topics · WEAK','mu'],['C02',['0'],'signature block','not filed','mu']];
+set('s6-rows',()=>F.map((f,r)=>{const y=10+r*36;let h=R(10,y,36,26,'fp','rx="3"')+T(28,y+17,f[0],'sm b','middle');f[1].forEach((c,k)=>{h+=R(52+k*44,y,40,26,c=='0'?'fp':'fc','rx="3"')+T(72+k*44,y+17,'['+c+']','mono','middle')});h+=T(56+f[1].length*44,y+17,f[2],'sm mu');h+=`<path class="ar" d="M300 ${y+13} H328"/>`+T(336,y+17,f[3],'sm b '+f[4]);return h}).join(''));
+
+/* step 8: section records and the summary page */
+set('s8-cards',()=>{let h='';for(let i=0;i<12;i++){const x=10+(i%3)*44,y=26+Math.floor(i/3)*36;h+=R(x,y,38,30,'fa','rx="3"')+T(x+19,y+20,i+1,'sm','middle')}return h});
+set('s8-lines',()=>{let h='';for(let i=0;i<12;i++){const y=88+i*9.2;h+=L(212,y,410-((i*53)%110),y,'cl')+R(420,y-3,6,6,i%4==1?'fp':'fc')}return h});
+
+/* step 9: three card states */
+const C=[['Reading','7 of 12 parts read',.58,'≈ 1 min left'],['Writing','9 of 12 sections',.75,'≈ 35 s in all'],['Ready','',1,'']];
+set('s9-cards',()=>C.map((c,i)=>{const x=10+i*155;let h=R(x,10,130,150,'fb','rx="8"')+T(x+12,34,c[0],'b');if(i<2){h+=T(x+12,56,c[1],'sm mu')+R(x+12,70,106,8,'fp','rx="4"')+R(x+12,70,(106*c[2]).toFixed(0),8,i?'fa':'fc','rx="4"')+T(x+12,100,c[3],'sm mu')}else{for(let k=0;k<5;k++)h+=L(x+12,50+k*12,x+118-(k*17)%40,50+k*12,'cl');h+=R(x+12,116,50,24,'fp','rx="4"')+T(x+37,132,'Copy','sm','middle')}return h}).join(''));
+
+/* step 9, version 5: when every part is read, two cases side by side */
+const LN=[[10,'Card on screen','checked in the last 90 s',[['Bell notification','“… appears by itself”','fc','tc'],['Card goes on by itself','writing, then the summary','fc','tc'],['Nothing else to do','no pop-up, no new question','fp','']]],[236,'User left the chat','card not seen for 90 s',[['Bell notification','“… appears by itself”','fc','tc'],['Utility bar sends it','“Alliance summary for …”','fc','tc'],['Agent sends the card','now showing the summary','fb','']]]];
+set('s9-lanes',()=>LN.map(([x,h1,h2,bs])=>{let h=R(x,236,214,196,'ln','rx="6"')+T(x+12,256,h1,'b')+T(x+12,272,h2,'sm mu');bs.forEach((b,i)=>{const y=282+i*52;h+=R(x+12,y,190,36,b[2],'rx="4"')+T(x+22,y+15,b[0],('sm b '+b[3]).trim())+T(x+22,y+30,b[1],'sm mu');if(i<2)h+=`<path class="ar" d="M${x+107} ${y+37} V${y+50}"/>`});return h}).join(''));
+
+/* timing, drawn to time scale */
+const TL=[['Agent, planning, dispatch','seconds',0,4,'code'],['Reading, round 1 (6 parts at once)','32–56 s',4,44,'ai'],['Reading, round 2','32–56 s',48,44,'ai'],['Card sees every part read','≤ 10 s',92,5,'code'],['Writing 12 sections (6 at once)','≈ 35 s',97,35,'ai'],['Card shows the summary','≤ 10 s',132,5,'code']];
+const total=137;
+try{$('tl').innerHTML=TL.map(r=>`<div class="tlr"><span>${r[0]}</span><div class="trk"><i style="left:${(r[2]/total*100).toFixed(2)}%;width:${Math.max(r[3]/total*100,1).toFixed(2)}%;background:var(--${r[4]}-t);border:1px solid var(--${r[4]})"></i></div><span class="v">${r[1]}</span></div>`).join('')}catch(e){}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Settings of the Full Read Alliance Summary (SAN_FR_*): Data 360 chunk object, document categories, model and part size. Separate from SAN_Data360_Setting__mdt. One record: Default.</description>
+    <label>SAN FR Setting</label>
+    <pluralLabel>SAN FR Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>SAN FR Ready Modal</masterLabel>
+    <description>Full Read Alliance Summary: "your summary is ready" pop-up (opened by sanFrReadyNotifier).</description>
+</LightningComponentBundle>

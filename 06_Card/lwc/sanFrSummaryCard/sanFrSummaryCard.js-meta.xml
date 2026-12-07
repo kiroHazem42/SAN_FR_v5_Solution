@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>SAN FR Summary Card (version 4)</masterLabel>
+    <description>Full Read Alliance Summary version 4: card in the agent chat (custom Lightning type c__sanFrSummaryCard). Spinner while the documents are read and the sections are written by code, then the Alliance Summary itself.</description>
+    <targets>
+        <target>lightning__AgentforceOutput</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AgentforceOutput">
+            <sourceType name="c__sanFrSummaryCard" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

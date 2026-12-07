@@ -1,0 +1,14 @@
+# Salesforce CLI (local, org-specific)
+.sfdx/
+.sf/
+.localdevserver/
+coverage/
+node_modules/
+*.log
+
+# Client confidential content: contract documents and exports never go in Git
+*.pdf
+*.docx
+*.doc
+*.msg
+*.xlsx

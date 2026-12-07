@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Chat_Watch_At__c</fullName>
+    <description>Version 3 (wait in the chat): last time the waiting card in the agent chat was on screen. While it is recent, the pop-up stays quiet because the card asks the agent itself.</description>
+    <label>Chat Watch At</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,30 @@
+{
+    "required": [
+        "contractFileId"
+    ],
+    "unevaluatedProperties": false,
+    "properties": {
+        "contractFileId": {
+            "title": "Contract File ID",
+            "description": "ID of the selected Contract File, from the Find Contract File action.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        },
+        "presentation": {
+            "title": "Presentation",
+            "description": "Always CARD_AUTO in version 5: the whole Alliance Summary is asked once, written by code and shown in the summary card, which goes on by itself from the reading to the summary.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        },
+        "fullSummary": {
+            "title": "Full summary",
+            "description": "True when the user asks for the whole Alliance Summary (all 12 sections); false for one section, a topic or a question.",
+            "lightning:type": "lightning__booleanType",
+            "lightning:isPII": false,
+            "copilotAction:isUserInput": false
+        }
+    },
+    "lightning:type": "lightning__objectType"
+}

@@ -1,0 +1,13 @@
+.card {
+    max-width: 30rem;
+}
+
+.ask {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.ask-text {
+    font-weight: 700;
+}

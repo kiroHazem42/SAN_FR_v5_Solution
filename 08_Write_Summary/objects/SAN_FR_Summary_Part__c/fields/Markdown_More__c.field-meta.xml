@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Markdown_More__c</fullName>
+    <description>Record 0: the rest of the summary as text when it is longer than one field</description>
+    <label>Summary (Markdown, continued)</label>
+    <length>131072</length>
+    <visibleLines>5</visibleLines>
+    <type>LongTextArea</type>
+</CustomField>

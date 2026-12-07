@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Full Read Alliance Summary, version 4: the summary written by code. One record per section (1 to 12) with the facts returned by the model (JSON), and record 0 with the whole summary once every section is written (markdown and HTML). One build per user, Contract File and set of documents read (Build Key).</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>SAN FR Summary Part</label>
+    <nameField>
+        <displayFormat>FRS-{000000}</displayFormat>
+        <label>Summary Part Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>SAN FR Summary Parts</pluralLabel>
+    <sharingModel>Private</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

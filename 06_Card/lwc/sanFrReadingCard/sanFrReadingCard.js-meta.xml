@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>SAN FR Reading Card</masterLabel>
+    <description>Full Read Alliance Summary: live reading progress shown in the agent chat (custom Lightning type c__sanFrReadingCard).</description>
+    <targets>
+        <target>lightning__AgentforceOutput</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AgentforceOutput">
+            <sourceType name="c__sanFrReadingCard" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

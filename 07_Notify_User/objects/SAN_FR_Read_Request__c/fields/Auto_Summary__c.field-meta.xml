@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Summary__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Version 5 (ask once): the user asked for the whole Alliance Summary once. The summary appears in the agent chat by itself; when the summary card is not on screen at the end of the reading, the utility bar sends the request to the agent for the user, once (Auto_Asked_At__c).</description>
+    <label>Auto Summary</label>
+    <type>Checkbox</type>
+</CustomField>

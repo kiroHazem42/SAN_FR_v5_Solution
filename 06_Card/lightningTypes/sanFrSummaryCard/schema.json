@@ -1,0 +1,5 @@
+{
+    "title": "Full Read summary card (version 4)",
+    "description": "Card in the agent chat: reading progress, then the writing of the 12 sections by code, then the Alliance Summary itself (Full Read Alliance Summary version 4)",
+    "lightning:type": "@apexClassType/c__SAN_FR_SummaryCard"
+}

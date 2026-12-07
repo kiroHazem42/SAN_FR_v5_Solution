@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Sandbox only, for testing. One place to navigate the Full Read records: reading notes (SAN FR Document Extracts), summaries (SAN FR Summary Parts) and read requests (SAN FR Read Requests). Not needed by the agent.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>SAN Full Read Data</label>
+    <navType>Standard</navType>
+    <tabs>SAN_FR_Doc_Extract__c</tabs>
+    <tabs>SAN_FR_Summary_Part__c</tabs>
+    <tabs>SAN_FR_Read_Request__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

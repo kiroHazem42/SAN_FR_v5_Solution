@@ -1,0 +1,5 @@
+{
+    "title": "Full Read reading card",
+    "description": "Reading progress of the documents of a Contract File (Full Read Alliance Summary)",
+    "lightning:type": "@apexClassType/c__SAN_FR_ReadingCard"
+}

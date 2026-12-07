@@ -1,0 +1,27 @@
+<template>
+    <div class="card slds-box slds-box_small slds-theme_default">
+        <div class="slds-media slds-media_center slds-m-bottom_x-small">
+            <div class="slds-media__figure">
+                <lightning-icon icon-name={iconName} variant={iconVariant} size="small" alternative-text="Reading status"></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p class="slds-text-heading_small"><strong>{title}</strong></p>
+                <p class="slds-text-body_small slds-text-color_weak">{subtitle}</p>
+            </div>
+        </div>
+        <lightning-progress-bar value={percent} size="medium"></lightning-progress-bar>
+        <p class="slds-text-body_small slds-m-top_xx-small">{progressText}</p>
+        <template lwc:if={ready}>
+            <p class="slds-m-top_small">Ask me again to get the full Alliance Summary:</p>
+            <div class="ask slds-m-top_xx-small">
+                <span class="ask-text">“{card.askAgain}”</span>
+                <lightning-button label={copyLabel} icon-name="utility:copy" variant="neutral" onclick={handleCopy} class="slds-m-left_small"></lightning-button>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-body_small slds-m-top_small">
+                You can keep working: you will get a Salesforce notification and a pop-up as soon as every document is read.
+            </p>
+        </template>
+    </div>
+</template>

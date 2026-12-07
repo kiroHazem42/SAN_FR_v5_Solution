@@ -1,0 +1,19 @@
+{
+  "packageDirectories": [
+    { "path": "01_Agent", "default": true },
+    { "path": "02_Find_Contract_File" },
+    { "path": "03_Get_Alliance_Digest" },
+    { "path": "04_Plan_Parts" },
+    { "path": "05_Read_Parts" },
+    { "path": "06_Card" },
+    { "path": "07_Notify_User" },
+    { "path": "08_Write_Summary" },
+    { "path": "09_Access" },
+    { "path": "10_Admin_Data_Viewer" },
+    { "path": "11_Tests" }
+  ],
+  "name": "SAN_FR_v5_Solution",
+  "namespace": "",
+  "sfdcLoginUrl": "https://test.salesforce.com",
+  "sourceApiVersion": "66.0"
+}

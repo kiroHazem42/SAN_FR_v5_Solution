@@ -1,0 +1,28 @@
+<template>
+    <lightning-modal-header label={heading}></lightning-modal-header>
+    <lightning-modal-body>
+        <template for:each={rows} for:item="r">
+            <div key={r.requestId} class="slds-box slds-box_small slds-m-bottom_small">
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="utility:success" variant="success" size="small" alternative-text="Ready"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <p class="slds-text-heading_small"><strong>{r.title}</strong></p>
+                        <p class="slds-text-body_small slds-text-color_weak">{r.counts}</p>
+                    </div>
+                </div>
+                <p class="slds-m-top_small">Every document has been read. Return to the agent and ask again:</p>
+                <div class="ask slds-m-top_xx-small">
+                    <span class="ask-text">“{r.askAgain}”</span>
+                    <lightning-button label={r.copyLabel} icon-name="utility:copy" data-id={r.requestId} data-text={r.askAgain}
+                        onclick={handleCopy} class="slds-m-left_small"></lightning-button>
+                </div>
+            </div>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Open the Contract File" onclick={handleOpen} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button variant="brand" label="OK" onclick={handleOk}></lightning-button>
+    </lightning-modal-footer>
+</template>

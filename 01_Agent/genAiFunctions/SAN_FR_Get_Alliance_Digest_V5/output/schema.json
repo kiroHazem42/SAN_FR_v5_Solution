@@ -1,0 +1,141 @@
+{
+    "unevaluatedProperties": false,
+    "properties": {
+        "status": {
+            "title": "Status",
+            "description": "SUMMARY_CARD (whole summary, also while the documents are read), COMPLETE, PREPARING (section or question while reading), NO_RESULT or TECHNICAL_ERROR.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "message": {
+            "title": "Message",
+            "description": "Plain-words status. On PREPARING: the reading progress to show to the user.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "documentsTotal": {
+            "title": "Documents total",
+            "description": "Number of files of the Contract File the user can see.",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "documentsRead": {
+            "title": "Documents read",
+            "description": "Files read in full.",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "documentsNotRead": {
+            "title": "Documents not read",
+            "description": "Files that could not be read.",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "partsDone": {
+            "title": "Parts read",
+            "description": "Document parts read so far.",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "partsTotal": {
+            "title": "Parts total",
+            "description": "Document parts to read.",
+            "lightning:type": "lightning__integerType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "manifest": {
+            "title": "Manifest",
+            "description": "One line per file: ID | title | Document Type | category | date | status.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "contractualDigest": {
+            "title": "Contractual extracts",
+            "description": "Extracts of the contractual documents in Effective Date order.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "otherDigest": {
+            "title": "Non-contractual extracts",
+            "description": "Extracts of the non-contractual documents, newest first.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "notReadList": {
+            "title": "Documents not read list",
+            "description": "Manifest lines of the files that could not be read.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "itemIndex": {
+            "title": "Item index",
+            "description": "For each of the 85 items of the 12 sections: the documents that speak about it, or NONE.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "readListDisplay": {
+            "title": "Documents read (display)",
+            "description": "The Documents read list ready to show.",
+            "lightning:type": "lightning__textType",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": false,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "readingCard": {
+            "title": "Reading card",
+            "description": "Reading progress card shown by the platform while the documents are read, for a section or a question (PREPARING only). Never describe it.",
+            "lightning:type": "c__sanFrReadingCard",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": true,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        },
+        "summaryCard": {
+            "title": "Summary card",
+            "description": "Card shown to the user by the platform from the first request: reading progress, then the writing of the 12 sections, then the Alliance Summary written by code. It goes on by itself. Never describe it.",
+            "lightning:type": "c__sanFrSummaryCard",
+            "lightning:isPII": false,
+            "copilotAction:isDisplayable": true,
+            "copilotAction:isUsedByPlanner": true,
+            "copilotAction:useHydratedPrompt": false
+        }
+    },
+    "lightning:type": "lightning__objectType"
+}
